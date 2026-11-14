@@ -170,6 +170,11 @@ fun Route.coffeeShopRoutes(
 
         patch<CoffeeShopRoutes.CoffeeShopIDRoute.Scores.ScoreIDRoute> {score ->
             val request = call.receive<ScorePatchRequest>()
+            if(! coffeeShopService.scoreBelongsToCoffeeShop(score.scoreID, score.parent.parent.coffeeShopID)) {
+                call.respond(HttpStatusCode.NotFound, "Score not found for this coffee shop")
+                return@patch
+            }
+
             val updatedScore = coffeeShopService.updateCoffeeShopScore(score.scoreID, request.scoreNum, request.scoreType, request.notes)
             if(updatedScore == null) {
                 call.respond(HttpStatusCode.NotFound, "Score not found")
@@ -180,7 +185,12 @@ fun Route.coffeeShopRoutes(
         }
 
         delete<CoffeeShopRoutes.CoffeeShopIDRoute.Scores.ScoreIDRoute> {score ->
+            if(! coffeeShopService.scoreBelongsToCoffeeShop(score.scoreID, score.parent.parent.coffeeShopID)) {
+                call.respond(HttpStatusCode.NotFound, "Score not found for this coffee shop")
+                return@delete
+            }
             val deleted = coffeeShopService.deleteCoffeeShopScore(score.scoreID)
+
             if(deleted) {
                 call.respond(HttpStatusCode.OK)
             } else {

@@ -64,4 +64,8 @@ class CoffeeShopService(
     suspend fun deleteCoffeeShopScore(scoreID: Int): Boolean {
         return scoreRepository.delete(scoreID)
     }
+
+    suspend fun scoreBelongsToCoffeeShop(scoreID: Int, coffeeShopID: Int): Boolean {
+        return scoreRepository.belongsTo(scoreID, coffeeShopID)
+    }
 }

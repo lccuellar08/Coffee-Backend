@@ -21,7 +21,7 @@ class ScoreRepository {
         Score.findByIdAndUpdate(scoreID) {
             it.scoreNum = scoreNum ?: it.scoreNum
             it.scoreType = scoreType ?: it.scoreType
-            it.notes = scoreType ?: it.notes
+            it.notes = notes ?: it.notes
         }
     }
 
@@ -43,5 +43,9 @@ class ScoreRepository {
 
     suspend fun findByID(scoreID: Int): Score? = dbQuery {
         Score.findById(scoreID)
+    }
+
+    suspend fun belongsTo(scoreID: Int, coffeeShopID: Int): Boolean = dbQuery {
+        Score.findById(scoreID)?.let { it.readValues[Scores.coffeeShopID].value == coffeeShopID } == true
     }
 }

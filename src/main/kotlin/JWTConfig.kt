@@ -1,13 +1,12 @@
-// JWTConfig.kt
 import com.auth0.jwt.JWT
 import com.auth0.jwt.algorithms.Algorithm
 import com.auth0.jwt.JWTVerifier
 import java.util.Date
 
 object JWTConfig {
-    private const val SECRET = "your-secret-key" // In production, use environment variable
-    private const val ISSUER = "your-app"
-    private const val AUDIENCE = "your-app-users"
+    private val SECRET = System.getenv("JWT_SECRET") ?: "dev-only-secret-change-me" // In production, use environment variable
+    private val ISSUER = "your-app"
+    private val AUDIENCE = "your-app-users"
     const val REALM = "Protected API"
     private const val EXPIRATION_TIME = 3600000 // 1 hour in milliseconds
 

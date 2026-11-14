@@ -4,6 +4,7 @@ val kotlin_version: String by project
 val logback_version: String by project
 val ktor_version: String by project
 val kotlinx_datetime_version: String by project
+val favre_version: String by project
 
 plugins {
     kotlin("jvm") version "2.1.10"
@@ -44,6 +45,7 @@ dependencies {
     implementation("com.zaxxer:HikariCP:5.0.1")
     implementation("ch.qos.logback:logback-classic:$logback_version")
     implementation("io.ktor:ktor-server-config-yaml:$ktor_version")
+    implementation("at.favre.lib:bcrypt:$favre_version")
     testImplementation("io.ktor:ktor-server-test-host")
     testImplementation("org.jetbrains.kotlin:kotlin-test-junit:$kotlin_version")
 }

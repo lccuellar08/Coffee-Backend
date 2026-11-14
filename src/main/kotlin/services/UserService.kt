@@ -2,13 +2,14 @@ package com.lccuellar.services
 
 import com.lccuellar.models.User
 import com.lccuellar.repositories.UserRepository
+import at.favre.lib.crypto.bcrypt.BCrypt
 
-fun hashPassword(password: String): String {
-    return password
+fun hashPassword(password: String, cost: Int = 12): String {
+    return BCrypt.withDefaults().hashToString(cost, password.toCharArray())
 }
 
 fun verifyPassword(password: String, passwordHash: String): Boolean {
-    return passwordHash == hashPassword(password)
+    return BCrypt.verifyer().verify(password.toCharArray(), passwordHash).verified
 }
 
 class UserService(private val repository: UserRepository) {
