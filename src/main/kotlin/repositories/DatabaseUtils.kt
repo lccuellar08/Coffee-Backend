@@ -1,5 +1,6 @@
 import kotlinx.coroutines.Dispatchers
-import org.jetbrains.exposed.sql.transactions.experimental.newSuspendedTransaction
+import kotlinx.coroutines.withContext
+import org.jetbrains.exposed.v1.jdbc.transactions.suspendTransaction
 
 suspend fun <T> dbQuery(block: () -> T): T =
-    newSuspendedTransaction(Dispatchers.IO) { block() }
+    withContext(Dispatchers.IO) { suspendTransaction { block() } }

@@ -1,14 +1,19 @@
 package com.lccuellar.models
 
 
-import org.jetbrains.exposed.dao.IntEntity
-import org.jetbrains.exposed.dao.IntEntityClass
-import org.jetbrains.exposed.dao.id.EntityID
+import org.jetbrains.exposed.v1.dao.IntEntity
+import org.jetbrains.exposed.v1.dao.IntEntityClass
+import org.jetbrains.exposed.v1.core.dao.id.EntityID
 
 class User(id: EntityID<Int>): IntEntity(id) {
     companion object : IntEntityClass<User>(Users)
     var username by Users.username
     var password by Users.password
+}
+
+class Guest(id: EntityID<Int>): IntEntity(id) {
+    companion object : IntEntityClass<Guest>(Guests)
+    var displayName by Guests.displayName
 }
 
 class City(id: EntityID<Int>): IntEntity(id) {
@@ -32,4 +37,12 @@ class Score(id: EntityID<Int>): IntEntity(id) {
     var scoreNum by Scores.scoreNum
     var scoreType by Scores.scoreType
     var notes by Scores.notes
+}
+
+class Comment(id: EntityID<Int>): IntEntity(id) {
+    companion object : IntEntityClass<Comment>(Comments)
+    var guest by Guest referencedOn Comments.guestID
+    var coffeeShop by CoffeeShop referencedOn Comments.coffeeShopID
+    var commentText by Comments.commentText
+    var createdDate by Comments.createdDate
 }

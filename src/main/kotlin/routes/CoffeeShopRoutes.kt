@@ -18,7 +18,7 @@ import kotlinx.serialization.Serializable
 import services.CityService
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toKotlinLocalDate
-import org.jetbrains.exposed.sql.transactions.transaction
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import utils.LocalDateSerializer
 
 @Serializable

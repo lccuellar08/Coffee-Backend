@@ -2,6 +2,7 @@ package com.lccuellar.repositories
 
 import com.lccuellar.models.*
 import dbQuery
+import org.jetbrains.exposed.v1.core.eq
 import java.time.LocalDate
 
 data class CoffeeShopWithScores(

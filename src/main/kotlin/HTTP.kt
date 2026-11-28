@@ -15,7 +15,6 @@ import io.ktor.server.resources.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import kotlinx.serialization.Serializable
-import org.jetbrains.exposed.sql.*
 
 fun Application.configureHTTP() {
     install(CORS) {

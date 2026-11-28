@@ -1,13 +1,15 @@
 // Database.kt
 import com.lccuellar.models.*
 import com.lccuellar.services.hashPassword
-import org.jetbrains.exposed.sql.*
+import org.jetbrains.exposed.v1.jdbc.Database
+import org.jetbrains.exposed.v1.jdbc.SchemaUtils
+import org.jetbrains.exposed.v1.jdbc.selectAll
 import com.zaxxer.hikari.HikariConfig
 import com.zaxxer.hikari.HikariDataSource
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toJavaLocalDate
-import org.jetbrains.exposed.sql.SqlExpressionBuilder.eq
-import org.jetbrains.exposed.sql.transactions.transaction
+import org.jetbrains.exposed.v1.core.eq
+import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 
 object DatabaseFactory {
     fun init(isDevelopment: Boolean = true) {
@@ -24,7 +26,7 @@ object DatabaseFactory {
 
         transaction {
             println("Creating tables")
-            SchemaUtils.create(Users, Cities, CoffeeShops, Scores)
+            SchemaUtils.create(Users, Guests, Cities, CoffeeShops, Scores, Comments)
             println("Tables created")
 
             val query = """
@@ -37,7 +39,7 @@ object DatabaseFactory {
             val results = connection.prepareStatement(query, false).executeQuery()
             println("Found tables:")
             while (results.next()) {
-                println(results.getString("TABLE_NAME"))
+                println(results.getString(1))
             }
 
             if(User.find {Users.username eq "lccuellar"}.empty()) {

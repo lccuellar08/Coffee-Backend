@@ -7,13 +7,13 @@ val kotlinx_datetime_version: String by project
 val favre_version: String by project
 
 plugins {
-    kotlin("jvm") version "2.1.10"
-    id("io.ktor.plugin") version "3.0.3"
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.1.10"
+    kotlin("jvm")
+    id("io.ktor.plugin")
+    kotlin("plugin.serialization")
 }
 
 group = "com.lccuellar"
-version = "0.0.1"
+version = "0.0.2"
 
 application {
     mainClass.set("io.ktor.server.netty.EngineMain")
