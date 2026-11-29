@@ -107,14 +107,14 @@ fun Route.cityRoutes(
         val queryWithScores = cityCoffeeShopsRequest.withScores ?: false
         if(city != null) {
             if(queryWithScores) {
-                val coffeeShopsWithScores = coffeeShopService.getCoffeeShopsWithScoresInCity(city.id.value)
+                val coffeeShopsWithScores = coffeeShopService.getCoffeeShopsWithScoresInCity(city.cityID)
                 val coffeeShopsResponse = coffeeShopsWithScores.map { toCoffeeShopResponse(it.coffeeShop, it.scores)}
                 call.respond(CityWithCoffeeShopsResponse(
                     toCityResponse(city),
                     coffeeShopsResponse
                 ))
             } else {
-                val coffeeShops = coffeeShopService.getCoffeeShopsInCity(city.id.value)
+                val coffeeShops = coffeeShopService.getCoffeeShopsInCity(city.cityID)
                 val coffeeShopsResponse = coffeeShops.map {toCoffeeShopResponse(it, emptyList())}
                 call.respond(CityWithCoffeeShopsResponse(
                     toCityResponse(city),
@@ -129,7 +129,7 @@ fun Route.cityRoutes(
 
 fun toCityResponse(city: City): CityResponse {
     return CityResponse(
-        cityID = city.id.value,
+        cityID = city.cityID,
         name = city.name,
         state = city.state
     )

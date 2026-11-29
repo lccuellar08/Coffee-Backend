@@ -19,7 +19,7 @@ class CityService(
     suspend fun deleteCity(cityID: Int): Boolean {
         val coffeeShops = coffeeShopRepository.getCoffeeShopsInCity(cityID)
         for(coffeeShop in coffeeShops) {
-            val deleted = coffeeShopRepository.deleteCoffeeShop(coffeeShop.id.value)
+            val deleted = coffeeShopRepository.deleteCoffeeShop(coffeeShop.coffeeShopID)
             if(!deleted) return false
         }
 

@@ -5,12 +5,12 @@ Size: **S** = minutes, **M** = an evening, **L** = a weekend.
 
 ## Data layer (Exposed)
 
-- [ ] **Stop using entities outside transactions** (M)
+- [x] **Stop using entities outside transactions** (M)
   Repositories return DAO entities (`City`, `CoffeeShop`, `Score`), and the routes then open their own `transaction { }` to read references (`toScoreResponse`, `toCoffeeShopResponse` in `routes/CoffeeShopRoutes.kt`).
   *Why:* reading a `referencedOn` property outside a transaction throws `No transaction in context`, and the blocking `transaction { }` calls run on Ktor's request threads.
   *Idea:* convert to the `@Serializable` response classes inside `dbQuery` so entities never leave the repository and routes don't import Exposed at all.
 
-- [ ] **Avoid N+1 queries** (S–M)
+- [x] **Avoid N+1 queries** (S–M)
   `toScoreResponse` runs 2 extra queries per score (user, coffee shop) just to get IDs; `findByCityWithScores` runs one query per coffee shop.
   *Idea:* read ID columns directly (`score.readValues[Scores.userID]`), add `referrersOn` reverse relations, and/or eager-load with `.with(...)`.
 

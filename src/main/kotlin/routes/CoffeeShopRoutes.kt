@@ -18,7 +18,6 @@ import kotlinx.serialization.Serializable
 import services.CityService
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.toKotlinLocalDate
-import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import utils.LocalDateSerializer
 
 @Serializable
@@ -103,15 +102,11 @@ fun Route.coffeeShopRoutes(
             }
 
             val newCoffeeShop = coffeeShopService.createCoffeeShop(
-                city.id.value,
+                city.cityID,
                 request.name,
                 request.date,
                 request.address
             )
-            if(newCoffeeShop == null) {
-                call.respond(HttpStatusCode.BadRequest, "Unable to create coffee shop")
-                return@post
-            }
 
             call.respond(toCoffeeShopResponse(newCoffeeShop, emptyList()))
         }
@@ -201,29 +196,24 @@ fun Route.coffeeShopRoutes(
 }
 
 fun toScoreResponse(score: Score): ScoreResponse {
-    return transaction {
-        ScoreResponse(
-            scoreID = score.id.value,
-            userID = score.user.id.value,
-            coffeeShopID = score.coffeeShop.id.value,
-            scoreNum = score.scoreNum,
-            scoreType =  score.scoreType,
-            notes = score.notes
-        )
-    }
+    return ScoreResponse(
+        scoreID = score.scoreID,
+        userID = score.userID,
+        coffeeShopID = score.coffeeShopID,
+        scoreNum = score.scoreNum,
+        scoreType = score.scoreType,
+        notes = score.notes
+    )
 }
 
 fun toCoffeeShopResponse(coffeeShop: CoffeeShop, scores: List<Score>): CoffeeShopResponse {
-
-    return transaction {
-        CoffeeShopResponse(
-            coffeeShopID = coffeeShop.id.value,
-            cityID = coffeeShop.city.id.value,
-            name = coffeeShop.name,
-            // Convert java.time.LocalDate to kotlinx.datetime.LocalDate
-            date = coffeeShop.date.toKotlinLocalDate(),
-            address = coffeeShop.address,
-            scores = if(scores.isEmpty()) null else scores.map{ toScoreResponse(it)}
-        )
-    }
+    return CoffeeShopResponse(
+        coffeeShopID = coffeeShop.coffeeShopID,
+        cityID = coffeeShop.cityID,
+        name = coffeeShop.name,
+        // Convert java.time.LocalDate to kotlinx.datetime.LocalDate
+        date = coffeeShop.date.toKotlinLocalDate(),
+        address = coffeeShop.address,
+        scores = if (scores.isEmpty()) null else scores.map { toScoreResponse(it) }
+    )
 }

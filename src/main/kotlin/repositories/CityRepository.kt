@@ -1,26 +1,26 @@
 package com.lccuellar.repositories
 
 import com.lccuellar.models.City
-import com.lccuellar.models.Cities
+import com.lccuellar.models.CityEntity
 import dbQuery
 
 class CityRepository {
     suspend fun create(name: String, state: String): City = dbQuery {
-        City.new {
+        CityEntity.new {
             this.name = name
             this.state = state
-        }
+        }.toModel()
     }
 
     suspend fun update(cityID: Int, name: String?, state: String?): City? = dbQuery {
-        City.findByIdAndUpdate(cityID) {
+        CityEntity.findByIdAndUpdate(cityID) {
             it.name = name ?: it.name
             it.state = state ?: it.state
-        }
+        }?.toModel()
     }
 
     suspend fun delete(cityID: Int): Boolean {
-        val city = findByID(cityID) ?: return false
+        val city = CityEntity.findById(cityID) ?: return false
         dbQuery {
             city.delete()
         }
@@ -28,10 +28,10 @@ class CityRepository {
     }
 
     suspend fun findByID(id: Int): City? = dbQuery {
-        City.findById(id)
+        CityEntity.findById(id)?.toModel()
     }
 
     suspend fun list(): List<City> = dbQuery {
-        City.all().toList()
+        CityEntity.all().map{it.toModel()}
     }
 }

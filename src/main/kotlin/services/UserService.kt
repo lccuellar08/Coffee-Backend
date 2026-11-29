@@ -1,8 +1,8 @@
 package com.lccuellar.services
 
-import com.lccuellar.models.User
 import com.lccuellar.repositories.UserRepository
 import at.favre.lib.crypto.bcrypt.BCrypt
+import com.lccuellar.models.User
 
 fun hashPassword(password: String, cost: Int = 12): String {
     return BCrypt.withDefaults().hashToString(cost, password.toCharArray())

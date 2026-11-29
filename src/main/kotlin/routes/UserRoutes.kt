@@ -52,7 +52,7 @@ fun Route.userRoutes(userService: UserService) {
         val request = call.receive<RegisterRequest>()
         val user = userService.createUser(request.username, request.password)
 
-        call.respond(UserResponse(user.id.value, user.username))
+        call.respond(UserResponse(user.userID, user.username))
     }
 
     post<UserRoutes.Login> {
@@ -60,7 +60,7 @@ fun Route.userRoutes(userService: UserService) {
         val request = call.receive<LoginRequest>()
         val user = userService.validateUser(request.username, request.password)
         if (user != null) {
-            val token = generateToken(user.id.value, user.username)
+            val token = generateToken(user.userID, user.username)
             call.respond(hashMapOf("token" to token))
         } else {
             call.respond(HttpStatusCode.Unauthorized)
@@ -77,7 +77,7 @@ fun Route.userRoutes(userService: UserService) {
             if(thisUserID != null) {
                 val user = userService.findByID(userID)
                 if(user != null) {
-                    call.respond(UserResponse(user.id.value, user.username))
+                    call.respond(UserResponse(user.userID, user.username))
                 } else {
                     call.respond(HttpStatusCode.NotFound)
                 }

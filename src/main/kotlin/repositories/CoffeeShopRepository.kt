@@ -9,48 +9,49 @@ data class CoffeeShopWithScores(
     val coffeeShop: CoffeeShop,
     val scores: List<Score>
 )
+
 class CoffeeShopRepository {
-    suspend fun create(cityID: Int, name: String, date: LocalDate, address: String): CoffeeShop? = dbQuery {
-        CoffeeShop.new {
-            city = City[cityID]
+    suspend fun create(cityID: Int, name: String, date: LocalDate, address: String): CoffeeShop = dbQuery {
+        CoffeeShopEntity.new {
+            city = CityEntity[cityID]
             this.name = name
             this.date = date
             this.address = address
-        }
+        }.toModel()
     }
 
     suspend fun update(coffeeShopID: Int, name: String?, date: LocalDate?, address: String?): CoffeeShop? = dbQuery {
-        CoffeeShop.findByIdAndUpdate(coffeeShopID) {
+        CoffeeShopEntity.findByIdAndUpdate(coffeeShopID) {
             it.name = name ?: it.name
             it.date = date ?: it.date
             it.address = address ?: it.address
-        }
+        }?.toModel()
     }
 
     suspend fun delete(coffeeShopID: Int): Boolean {
-        val coffeeShop = findByID(coffeeShopID) ?: return false
+        val coffeeShopEntity = CoffeeShopEntity.findById(coffeeShopID) ?: return false
         dbQuery {
-            coffeeShop.delete()
+            coffeeShopEntity.delete()
         }
         return true
     }
 
     suspend fun findByID(id: Int): CoffeeShop? = dbQuery {
-        CoffeeShop.findById(id)
+        CoffeeShopEntity.findById(id)?.toModel()
     }
 
     suspend fun findByCity(cityId: Int): List<CoffeeShop> = dbQuery {
-        CoffeeShop.find { CoffeeShops.cityID eq cityId }.toList()
+        CoffeeShopEntity.find { CoffeeShops.cityID eq cityId }.map{it.toModel()}
     }
 
     suspend fun findByCityWithScores(cityId: Int): List<CoffeeShopWithScores> = dbQuery {
         // Get all coffee shops for this city
-        val shops = CoffeeShop.find { CoffeeShops.cityID eq cityId }.toList()
+        val shops = CoffeeShopEntity.find { CoffeeShops.cityID eq cityId }.toList()
 
         // For each shop, fetch its scores
         shops.map { shop ->
-            val scores = Score.find { Scores.coffeeShopID eq shop.id }.toList()
-            CoffeeShopWithScores(shop, scores)
+            val scoreEntities = ScoreEntity.find { Scores.coffeeShopID eq shop.id }.map{it.toModel()}
+            CoffeeShopWithScores(shop.toModel(), scoreEntities)
         }
     }
 }

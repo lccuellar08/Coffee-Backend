@@ -2,7 +2,6 @@ package com.lccuellar.services
 
 import com.lccuellar.models.CoffeeShop
 import com.lccuellar.models.Score
-import com.lccuellar.models.Scores
 import com.lccuellar.repositories.CoffeeShopRepository
 import com.lccuellar.repositories.CoffeeShopWithScores
 import com.lccuellar.repositories.ScoreRepository
@@ -14,7 +13,7 @@ class CoffeeShopService(
     private val scoreRepository: ScoreRepository
 ) {
     suspend fun createCoffeeShop(cityID: Int, name: String, date: LocalDate,
-                                 address: String): CoffeeShop? {
+                                 address: String): CoffeeShop {
         return repository.create(cityID, name, date, address)
     }
 
@@ -25,7 +24,7 @@ class CoffeeShopService(
     suspend fun deleteCoffeeShop(coffeeShopID: Int): Boolean {
         val scores = scoreRepository.findByCoffeeShop(coffeeShopID)
         for(score in scores) {
-            val deleted = scoreRepository.delete(score.id.value)
+            val deleted = scoreRepository.delete(score.scoreID)
             if(!deleted) return false
         }
 
@@ -34,7 +33,7 @@ class CoffeeShopService(
 
     suspend fun getCoffeeShopWithScores(coffeeShopID: Int): CoffeeShopWithScores? {
         val coffeeShop = repository.findByID(coffeeShopID) ?: return null
-        val scores = scoreRepository.findByCoffeeShop(coffeeShopID) ?: emptyList()
+        val scores = scoreRepository.findByCoffeeShop(coffeeShopID)
         return CoffeeShopWithScores(coffeeShop, scores)
     }
 

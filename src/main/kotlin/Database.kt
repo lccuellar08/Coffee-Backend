@@ -42,9 +42,9 @@ object DatabaseFactory {
                 println(results.getString(1))
             }
 
-            if(User.find {Users.username eq "lccuellar"}.empty()) {
+            if(UserEntity.find {Users.username eq "lccuellar"}.empty()) {
                 val non_hashed_password = "password"
-                User.new {
+                UserEntity.new {
                     username = "lccuellar"
                     password = hashPassword(non_hashed_password)
                 }
@@ -69,7 +69,7 @@ object DatabaseFactory {
                 cities.forEach{
                     val cityName = it["name"] ?: return@forEach
                     val cityState = it["state"] ?: return@forEach
-                    City.new {
+                    CityEntity.new {
                         name = cityName
                         state = cityState
                     }
@@ -94,8 +94,8 @@ object DatabaseFactory {
                     )
 
                     coffeeShops.forEach {
-                        CoffeeShop.new {
-                            city = City[it.cityID]
+                        CoffeeShopEntity.new {
+                            city = CityEntity[it.cityID]
                             name = it.name
                             date = it.date.toJavaLocalDate()
                             address = it.address
@@ -128,9 +128,9 @@ object DatabaseFactory {
                     )
 
                     scores.forEach {
-                        Score.new {
-                            user = User[it.userID]
-                            coffeeShop = CoffeeShop[it.coffeeShopID]
+                        ScoreEntity.new {
+                            user = UserEntity[it.userID]
+                            coffeeShop = CoffeeShopEntity[it.coffeeShopID]
                             scoreNum = it.scoreNum
                             scoreType = it.scoreType
                             notes = it.notes
