@@ -19,12 +19,10 @@ class CityRepository {
         }?.toModel()
     }
 
-    suspend fun delete(cityID: Int): Boolean {
-        val city = CityEntity.findById(cityID) ?: return false
-        dbQuery {
-            city.delete()
-        }
-        return true
+    suspend fun delete(cityID: Int): Boolean = dbQuery {
+        val city = CityEntity.findById(cityID) ?: return@dbQuery false
+        city.delete()
+        true
     }
 
     suspend fun findByID(id: Int): City? = dbQuery {
